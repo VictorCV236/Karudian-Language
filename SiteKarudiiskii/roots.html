@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Официальный словарь Karudiiskii</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; padding: 20px; background-color: #f4f4f9; color: #333; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        #searchWrapper { position: sticky; top: 0; background: white; padding: 15px 0; margin-bottom: 25px; border-bottom: 3px solid #e67e22; z-index: 100; }
+        #searchInput { width: 100%; padding: 12px; font-size: 18px; border: 2px solid #ddd; border-radius: 8px; outline: none; }
+        .category-title { background: #2c3e50; color: white; padding: 8px 15px; border-radius: 4px; margin: 30px 0 15px 0; }
+        .word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+        .word-item { background: #fff; border: 1px solid #eee; padding: 10px 15px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
+        .ka { font-weight: bold; color: #e67e22; font-size: 1.1em; }
+        .ru { color: #666; font-style: italic; }
+        .no-results { display: none; text-align: center; padding: 30px; color: #999; }
+        a { color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <p><a href="karudiiskii.html">← На главную</a></p>
+    <h1>Полный словарь Карудийского языка:</h1>
+
+    <div id="searchWrapper">
+        <input type="text" id="searchInput" placeholder="Поиск по карудийскому или русскому..." onkeyup="searchWords()">
+    </div>
+
+    <div id="dictionaryContent">
+        
+        <div class="section">
+            <h2 class="category-title">1. Вопросительные слова</h2>
+            <div class="word-grid">
+                <div class="word-item" data-search="hi как"> <span class="ka">Hi</span> <span class="ru">как</span> </div>
+                <div class="word-item" data-search="lu что"> <span class="ka">Lu</span> <span class="ru">что</span> </div>
+                <div class="word-item" data-search="du кто"> <span class="ka">Du</span> <span class="ru">кто</span> </div>
+                <div class="word-item" data-search="va где"> <span class="ka">Va</span> <span class="ru">где</span> </div>
+                <div class="word-item" data-search="brech куда"> <span class="ka">Brech</span> <span class="ru">куда</span> </div>
+                <div class="word-item" data-search="embrech откуда"> <span class="ka">Embrech</span> <span class="ru">откуда</span> </div>
+                <div class="word-item" data-search="rid когда"> <span class="ka">Rid</span> <span class="ru">когда</span> </div>
+                <div class="word-item" data-search="tutrepol почему"> <span class="ka">Tutrepol</span> <span class="ru">почему</span> </div>
+                <div class="word-item" data-search="shalu зачем"> <span class="ka">Shalu</span> <span class="ru">зачем</span> </div>
+                <div class="word-item" data-search="lirb сколько"> <span class="ka">Lirb</span> <span class="ru">сколько</span> </div>
+                <div class="word-item" data-search="ulclirb насколько как много"> <span class="ka">Ulclirb</span> <span class="ru">насколько</span> </div>
+                <div class="word-item" data-search="dui чей"> <span class="ka">Dui</span> <span class="ru">чей</span> </div>
+                <div class="word-item" data-search="tiu который"> <span class="ka">Tiu</span> <span class="ru">который</span> </div>
+                <div class="word-item" data-search="duiu о ком"> <span class="ka">Duiu</span> <span class="ru">о ком</span> </div>
+                <div class="word-item" data-search="lui о чем"> <span class="ka">Lui</span> <span class="ru">о чем</span> </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="category-title">2. Союзы и предлоги</h2>
+            <div class="word-grid">
+                <div class="word-item" data-search="et от"> <span class="ka">et</span> <span class="ru">от</span> </div>
+                <div class="word-item" data-search="ulc на"> <span class="ka">ulc</span> <span class="ru">на</span> </div>
+                <div class="word-item" data-search="iuv в"> <span class="ka">iuv</span> <span class="ru">в</span> </div>
+                <div class="word-item" data-search="dic без"> <span class="ka">dic</span> <span class="ru">без</span> </div>
+                <div class="word-item" data-search="bil с"> <span class="ka">bil</span> <span class="ru">с</span> </div>
+                <div class="word-item" data-search="far о об"> <span class="ka">far</span> <span class="ru">о/об</span> </div>
+                <div class="word-item" data-search="dul над"> <span class="ka">dul</span> <span class="ru">над</span> </div>
+                <div class="word-item" data-search="dirrim рядом"> <span class="ka">dirrim</span> <span class="ru">рядом</span> </div>
+                <div class="word-item" data-search="ula по"> <span class="ka">ula</span> <span class="ru">по</span> </div>
+                <div class="word-item" data-search="fir но"> <span class="ka">fir</span> <span class="ru">но</span> </div>
+                <div class="word-item" data-search="u и"> <span class="ka">u</span> <span class="ru">и</span> </div>
+                <div class="word-item" data-search="viros или"> <span class="ka">viros</span> <span class="ru">или</span> </div>
+                <div class="word-item" data-search="dea а"> <span class="ka">dea</span> <span class="ru">а</span> </div>
+                <div class="word-item" data-search="orm через"> <span class="ka">orm</span> <span class="ru">через</span> </div>
+                <div class="word-item" data-search="hain за"> <span class="ka">hain</span> <span class="ru">за</span> </div>
+                <div class="word-item" data-search="dir то"> <span class="ka">dir</span> <span class="ru">то</span> </div>
+                <div class="word-item" data-search="espis тоже"> <span class="ka">espis</span> <span class="ru">тоже</span> </div>
+                <div class="word-item" data-search="upire либо"> <span class="ka">upire</span> <span class="ru">либо</span> </div>
+                <div class="word-item" data-search="haindir зато"> <span class="ka">haindir</span> <span class="ru">зато</span> </div>
+                <div class="word-item" data-search="dirnah притом"> <span class="ka">dirnah</span> <span class="ru">притом</span> </div>
+                <div class="word-item" data-search="lumui не"> <span class="ka">lumui</span> <span class="ru">не</span> </div>
+                <div class="word-item" data-search="ehti нет"> <span class="ka">ehti</span> <span class="ru">нет</span> </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="category-title">3. Остальные слова (Существительные и Глаголы)</h2>
+            <div class="word-grid">
+                <div class="word-item" data-search="emrur дом"> <span class="ka">emrur</span> <span class="ru">дом</span> </div>
+                <div class="word-item" data-search="dihum дерево"> <span class="ka">dihum</span> <span class="ru">дерево</span> </div>
+                <div class="word-item" data-search="guemom яблоко"> <span class="ka">guemom</span> <span class="ru">яблоко</span> </div>
+                <div class="word-item" data-search="givar город"> <span class="ka">givar</span> <span class="ru">город</span> </div>
+                <div class="word-item" data-search="imugr цветок"> <span class="ka">imugr</span> <span class="ru">цветок</span> </div>
+                <div class="word-item" data-search="hielarur вкус"> <span class="ka">hielarur</span> <span class="ru">вкус</span> </div>
+                <div class="word-item" data-search="luracur апельсин"> <span class="ka">luracur</span> <span class="ru">апельсин</span> </div>
+                <div class="word-item" data-search="claris стихия"> <span class="ka">claris</span> <span class="ru">стихия</span> </div>
+                <div class="word-item" data-search="hambrum добро"> <span class="ka">hambrum</span> <span class="ru">добро</span> </div>
+                <div class="word-item" data-search="umilarc огонь"> <span class="ka">umilarc</span> <span class="ru">огонь</span> </div>
+                <div class="word-item" data-search="gihrir сон"> <span class="ka">gihrir</span> <span class="ru">сон</span> </div>
+                <div class="word-item" data-search="pitras молния"> <span class="ka">pitras</span> <span class="ru">молния</span> </div>
+                <div class="word-item" data-search="dihar кот"> <span class="ka">dihar</span> <span class="ru">кот</span> </div>
+                <div class="word-item" data-search="dihas кошка"> <span class="ka">dihas</span> <span class="ru">кошка</span> </div>
+                <div class="word-item" data-search="byrs лень"> <span class="ka">byrs</span> <span class="ru">лень</span> </div>
+                <div class="word-item" data-search="bies белизна"> <span class="ka">bies</span> <span class="ru">белизна</span> </div>
+                <div class="word-item" data-search="aiumes боль"> <span class="ka">aiumes</span> <span class="ru">боль</span> </div>
+                <div class="word-item" data-search="hous вера"> <span class="ka">hous</span> <span class="ru">вера</span> </div>
+                <div class="word-item" data-search="masrins машина"> <span class="ka">masrins</span> <span class="ru">машина</span> </div>
+                <div class="word-item" data-search="iair персик"> <span class="ka">iair</span> <span class="ru">персик</span> </div>
+                <div class="word-item" data-search="fietas флейта"> <span class="ka">fietas</span> <span class="ru">флейта</span> </div>
+                <div class="word-item" data-search="vocdum начало"> <span class="ka">vocdum</span> <span class="ru">начало</span> </div>
+                <div class="word-item" data-search="ilimans коробка"> <span class="ka">ilimans</span> <span class="ru">коробка</span> </div>
+                <div class="word-item" data-search="dimeisr йогурт"> <span class="ka">dimeisr</span> <span class="ru">йогурт</span> </div>
+                <div class="word-item" data-search="micaos жизнь"> <span class="ka">micaos</span> <span class="ru">жизнь</span> </div>
+                <div class="word-item" data-search="vostras куртка"> <span class="ka">vostras</span> <span class="ru">куртка</span> </div>
+                <div class="word-item" data-search="shurpis швабра"> <span class="ka">shurpis</span> <span class="ru">швабра</span> </div>
+                <div class="word-item" data-search="lirtur блокнот"> <span class="ka">lirtur</span> <span class="ru">блокнот</span> </div>
+                <div class="word-item" data-search="umrahir телефон"> <span class="ka">umrahir</span> <span class="ru">телефон</span> </div>
+                <div class="word-item" data-search="irtuhir айпэд"> <span class="ka">irtuhir</span> <span class="ru">айпэд</span> </div>
+                <div class="word-item" data-search="tuprir вантуз"> <span class="ka">tuprir</span> <span class="ru">вантуз</span> </div>
+                <div class="word-item" data-search="simar бобер бобёр"> <span class="ka">simar</span> <span class="ru">бобёр</span> </div>
+                <div class="word-item" data-search="shunchiar чебурек"> <span class="ka">shunchiar</span> <span class="ru">чебурек</span> </div>
+                <div class="word-item" data-search="biers книга"> <span class="ka">biers</span> <span class="ru">книга</span> </div>
+                <div class="word-item" data-search="fids тетрадь"> <span class="ka">fids</span> <span class="ru">тетрадь</span> </div>
+                <div class="word-item" data-search="etys папка"> <span class="ka">etys</span> <span class="ru">папка</span> </div>
+                <div class="word-item" data-search="othuj кровать"> <span class="ka">othuj</span> <span class="ru">кровать</span> </div>
+                <div class="word-item" data-search="Zaed подушка"> <span class="ka">Zaed</span> <span class="ru">подушка</span> </div>
+                <div class="word-item" data-search="ulavic рука"> <span class="ka">ulavic</span> <span class="ru">рука</span> </div>
+                <div class="word-item" data-search="mriva посадить"> <span class="ka">mriva</span> <span class="ru">посадить</span> </div>
+                <div class="word-item" data-search="dulmar думать"> <span class="ka">dulmar</span> <span class="ru">думать</span> </div>
+                <div class="word-item" data-search="siramus идти"> <span class="ka">siramus</span> <span class="ru">идти</span> </div>
+                <div class="word-item" data-search="hiramid есть кушать"> <span class="ka">hiramid</span> <span class="ru">кушать</span> </div>
+                <div class="word-item" data-search="rimavu учить"> <span class="ka">rimavu</span> <span class="ru">учить</span> </div>
+                <div class="word-item" data-search="elar иметь"> <span class="ka">elar</span> <span class="ru">иметь</span> </div>
+                <div class="word-item" data-search="simri любить"> <span class="ka">simri</span> <span class="ru">любить</span> </div>
+                <div class="word-item" data-search="birf закрывать"> <span class="ka">birf</span> <span class="ru">закрывать</span> </div>
+                <div class="word-item" data-search="usa смотреть"> <span class="ka">usa</span> <span class="ru">смотреть</span> </div>
+                <div class="word-item" data-search="cari швырять"> <span class="ka">cari</span> <span class="ru">швырять</span> </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="category-title">4. Приветствия и Этикет</h2>
+            <div class="word-grid">
+                <div class="word-item" data-search="shrim привет"> <span class="ka">shrim</span> <span class="ru">привет</span> </div>
+                <div class="word-item" data-search="badum пока"> <span class="ka">badum</span> <span class="ru">пока</span> </div>
+                <div class="word-item" data-search="dimp спасибо"> <span class="ka">dimp</span> <span class="ru">спасибо</span> </div>
+                <div class="word-item" data-search="mrevi пожалуйста"> <span class="ka">mrevi</span> <span class="ru">пожалуйста</span> </div>
+                <div class="word-item" data-search="snemc извините"> <span class="ka">snemc</span> <span class="ru">извините</span> </div>
+                <div class="word-item" data-search="bradiha молодец"> <span class="ka">bradiha</span> <span class="ru">молодец</span> </div>
+                <div class="word-item" data-search="bardui здравствуйте"> <span class="ka">bardui</span> <span class="ru">здравствуйте</span> </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="noResults" class="no-results">Слово не найдено в словаре...</div>
+</div>
+
+<script>
+function searchWords() {
+    let input = document.getElementById('searchInput').value.toLowerCase();
+    let words = document.getElementsByClassName('word-item');
+    let sections = document.getElementsByClassName('section');
+    let hasAnyResult = false;
+
+    for (let i = 0; i < words.length; i++) {
+        let searchData = words[i].getAttribute('data-search').toLowerCase();
+        if (searchData.includes(input)) {
+            words[i].style.display = "flex";
+            hasAnyResult = true;
+        } else {
+            words[i].style.display = "none";
+        }
+    }
+
+    for (let j = 0; j < sections.length; j++) {
+        let itemsInSection = sections[j].getElementsByClassName('word-item');
+        let visibleCount = 0;
+        for (let k = 0; k < itemsInSection.length; k++) {
+            if (itemsInSection[k].style.display !== "none") visibleCount++;
+        }
+        sections[j].style.display = visibleCount > 0 ? "block" : "none";
+    }
+
+    document.getElementById('noResults').style.display = hasAnyResult ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
